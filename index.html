@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>リベルテ</title>
+<style>body{font-family:sans-serif;background:#111;color:#ccc;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;font-size:14px;}</style>
+</head>
+<body>
+<div id="msg">読み込み中…</div>
+<script>
+(function () {
+  var GAS_URL = 'https://script.google.com/macros/s/AKfycbwknn76TKilpNs3vopWZ-V3s6ivmgaQs59WLipen5iZJoQOTwzdqccQae9JgkXukD7y/exec';
+  var params = new URLSearchParams(location.search);
+  if (!params.get('type')) {
+    document.getElementById('msg').textContent = 'リベルテ';
+    return;
+  }
+
+  var id = '';
+  try {
+    id = localStorage.getItem('lbt_device');
+    if (!id) {
+      id = Math.random().toString(36).slice(2, 10);
+      localStorage.setItem('lbt_device', id);
+    }
+  } catch (e) { id = 'nostore'; }
+
+  var ua = navigator.userAgent;
+  var dev = (/iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) ? 'iPad'
+    : /iPhone/.test(ua) ? 'iPhone'
+    : /Android/.test(ua) ? (/Mobile/.test(ua) ? 'Android' : 'Androidタブレット')
+    : /CrOS/.test(ua) ? 'Chromebook'
+    : 'PC';
+  var app = / Line\//.test(ua) ? 'LINE' : 'ブラウザ';
+
+  var logUrl = GAS_URL + '?log=1'
+    + '&id=' + encodeURIComponent(id)
+    + '&type=' + encodeURIComponent(params.get('type') || '')
+    + '&date=' + encodeURIComponent(params.get('date') || '')
+    + '&from=' + encodeURIComponent(params.get('from') || '')
+    + '&dev=' + encodeURIComponent(dev + '/' + app);
+
+  params.set('via', 'gh');
+  var target = GAS_URL + '?' + params.toString();
+  var moved = false;
+  function go() { if (!moved) { moved = true; location.replace(target); } }
+
+  try {
+    fetch(logUrl, { mode: 'no-cors', keepalive: true }).then(go, go);
+  } catch (e) { go(); }
+  setTimeout(go, 1500);
+})();
+</script>
+</body>
+</html>
