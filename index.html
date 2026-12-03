@@ -41,7 +41,8 @@
     + '&type=' + encodeURIComponent(params.get('type') || '')
     + '&date=' + encodeURIComponent(params.get('date') || '')
     + '&from=' + encodeURIComponent(params.get('from') || '')
-    + '&dev=' + encodeURIComponent(dev + '/' + app);
+    + '&dev=' + encodeURIComponent(dev + '/' + app)
+    + '&ua=' + encodeURIComponent(ua.slice(0, 200));
 
   params.set('via', 'gh');
   var target = GAS_URL + '?' + params.toString();
