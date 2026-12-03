@@ -48,6 +48,8 @@
   var moved = false;
   function go() { if (!moved) { moved = true; location.replace(target); } }
 
+    var isBot = /bot|crawl|spider|slurp|Headless|Lighthouse|facebookexternalhit/i.test(ua);
+  if (isBot) { go(); return; }
   try {
     fetch(logUrl, { mode: 'no-cors', keepalive: true }).then(go, go);
   } catch (e) { go(); }
